@@ -21,6 +21,7 @@
   <button id="add-btn">Add</button>
   <button id="clear-btn">Clear all habits</button>
   <ul id="habit-list"></ul>
+  <p id="done-count"></p>
 
   <script>
     const STORAGE_KEY = "habits";
@@ -37,7 +38,11 @@
     function render() {
       const list = document.getElementById("habit-list");
       list.innerHTML = "";
-      loadHabits().forEach((habit, index) => {
+      const habits = loadHabits();
+      const doneCount = habits.filter((h) => h.done).length;
+      document.getElementById("done-count").textContent =
+        doneCount + " of " + habits.length + " habits checked off today";
+      habits.forEach((habit, index) => {
         const li = document.createElement("li");
         if (habit.done) li.classList.add("done");
 
